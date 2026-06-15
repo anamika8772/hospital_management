@@ -1,0 +1,121 @@
+{% extends 'base_dashboard.html' %}
+
+{% block content %}
+
+<h2>Hospital Dashboard</h2>
+<div class="d-flex justify-content-end mb-3">
+
+<div class="dropdown">
+
+<button class="btn btn-light position-relative" data-bs-toggle="dropdown">
+
+<i class="bi bi-bell fs-4"></i>
+
+<span id="notif-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+0
+
+</span>
+
+</button>
+
+<ul class="dropdown-menu dropdown-menu-end" id="notif-list">
+
+<li class="dropdown-header">New Appointments</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+<div class="card shadow text-center p-3">
+<h4>{{ doctors }}</h4>
+<p>Total Doctors</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow text-center p-3">
+<h4>{{ patients }}</h4>
+<p>Total Patients</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow text-center p-3">
+<h4>{{ appointments }}</h4>
+<p>Total Appointments</p>
+</div>
+</div>
+
+</div>
+
+<h3>Hospital Statistics</h3>
+
+<canvas id="chart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+var ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: ['Doctors','Patients','Appointments'],
+datasets: [{
+label: 'Hospital Data',
+data: [{{ doctors }}, {{ patients }}, {{ appointments }}],
+borderWidth:1
+}]
+}
+});
+
+</script>
+<script>
+
+function loadNotifications(){
+
+fetch("/notifications/")
+
+.then(response => response.json())
+
+.then(data => {
+
+let list = document.getElementById("notif-list")
+
+let count = document.getElementById("notif-count")
+
+list.innerHTML = "<li class='dropdown-header'>New Appointments</li>"
+
+count.innerText = data.appointments.length
+
+data.appointments.forEach(function(item){
+
+list.innerHTML += `
+<li class="dropdown-item">
+Patient: ${item.patient} <br>
+Doctor: ${item.doctor} <br>
+Date: ${item.date}
+</li>
+`
+
+})
+
+})
+
+}
+
+// refresh every 5 seconds
+setInterval(loadNotifications,5000)
+
+loadNotifications()
+
+</script>
+
+{% endblock %}

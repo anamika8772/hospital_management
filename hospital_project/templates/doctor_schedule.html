@@ -1,0 +1,41 @@
+{% extends 'base_dashboard.html' %}
+
+{% block content %}
+
+<h2>Doctor Schedule</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn btn-success">Add Schedule</button>
+
+</form>
+
+<hr>
+
+<table class="table">
+
+<tr>
+<th>Doctor</th>
+<th>Day</th>
+<th>Start</th>
+<th>End</th>
+</tr>
+
+{% for s in schedules %}
+
+<tr>
+<td>{{ s.doctor.name }}</td>
+<td>{{ s.day }}</td>
+<td>{{ s.start_time }}</td>
+<td>{{ s.end_time }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* PAGE BACKGROUND */
+
+body{
+background: linear-gradient(135deg,#1f4037,#99f2c8);
+min-height:100vh;
+}
+
+/* FORM CONTAINER */
+
+.form-container{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:50px 0;
+}
+
+/* FORM CARD */
+
+.form-card{
+width:500px;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+
+.form-title{
+text-align:center;
+margin-bottom:25px;
+font-weight:bold;
+color:#198754;
+}
+
+/* LABEL */
+
+label{
+font-weight:600;
+margin-bottom:5px;
+display:block;
+}
+
+/* INPUTS */
+
+input, select, textarea{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border-radius:8px;
+border:1px solid #ddd;
+transition:0.3s;
+}
+
+/* INPUT FOCUS */
+
+input:focus, select:focus{
+border-color:#198754;
+outline:none;
+box-shadow:0 0 5px rgba(25,135,84,0.5);
+}
+
+/* BUTTON */
+
+.book-btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#198754;
+color:white;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.book-btn:hover{
+background:#157347;
+transform:scale(1.03);
+}
+
+</style>
+
+
+<div class="container form-container">
+
+<div class="form-card">
+
+<h3 class="form-title">📅 Book Appointment</h3>
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Doctor</label>
+{{ form.doctor }}
+</div>
+
+<div class="mb-3">
+<label>Patient</label>
+{{ form.patient }}
+</div>
+
+<div class="mb-3">
+<label>Date</label>
+{{ form.date }}
+</div>
+
+<button class="book-btn">Book Appointment</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

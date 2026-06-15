@@ -1,0 +1,479 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+/* EMERGENCY BANNER */
+
+.emergency{
+background:#dc3545;
+color:white;
+padding:10px;
+text-align:center;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+height:450px;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+position:relative;
+overflow:hidden;
+margin-bottom:40px;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3") center/cover no-repeat;
+animation:zoomBg 20s infinite alternate;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+@keyframes zoomBg{
+0%{transform:scale(1);}
+100%{transform:scale(1.2);}
+}
+
+/* SERVICE CARDS */
+
+.feature-card{
+border:none;
+border-radius:15px;
+transition:0.3s;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.service-icon{
+font-size:45px;
+}
+
+/* APPOINTMENT FORM */
+
+.quick-book{
+border-radius:15px;
+}
+
+/* STATS */
+
+.stats{
+background:linear-gradient(135deg,#0d6efd,#20c997);
+color:white;
+border-radius:15px;
+padding:40px;
+margin-top:40px;
+}
+
+.stat-box{
+text-align:center;
+}
+
+/* DOCTOR CARDS */
+
+.doctor-card{
+border:none;
+border-radius:15px;
+transition:0.3s;
+}
+
+.doctor-card:hover{
+transform:scale(1.05);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.doctor-img{
+height:220px;
+object-fit:cover;
+border-top-left-radius:15px;
+border-top-right-radius:15px;
+}
+
+/* CHATBOT BUTTON */
+
+.chatbot-float{
+position:fixed;
+bottom:30px;
+right:30px;
+width:65px;
+height:65px;
+background:#0d6efd;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+z-index:999;
+text-decoration:none;
+animation:floatbot 2s infinite;
+}
+
+.chatbot-float:hover{
+background:#20c997;
+}
+
+@keyframes floatbot{
+0%{transform:translateY(0);}
+50%{transform:translateY(-8px);}
+100%{transform:translateY(0);}
+}
+
+</style>
+
+
+<!-- EMERGENCY -->
+
+<div class="emergency">
+🚑 Emergency Call: +91 90000 12345
+<a href="/book_appointment/" class="btn btn-light btn-sm ms-3">
+Emergency Appointment
+</a>
+</div>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1 class="display-4">GREEN LIGHT HOSPITAL</h1>
+
+<p class="lead">
+Advanced Healthcare Platform for Doctors & Patients
+</p>
+
+<a href="/book_appointment/" class="btn btn-light btn-lg mt-3">
+Book Appointment
+</a>
+
+</div>
+
+</div>
+
+
+<!-- QUICK APPOINTMENT -->
+
+<div class="container">
+
+<div class="card quick-book shadow-lg p-4">
+
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<h3>🩺 Quick Appointment</h3>
+
+<p>Consult experienced doctors instantly.</p>
+
+<ul>
+<li>General Physician</li>
+<li>Cardiology</li>
+<li>Neurology</li>
+<li>Orthopedic</li>
+</ul>
+
+</div>
+
+<div class="col-md-6">
+
+<form action="/book_appointment/" method="get">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<input type="text" class="form-control" placeholder="Patient Name">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="tel" class="form-control" placeholder="Phone">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="date" class="form-control">
+</div>
+
+<div class="col-md-6 mb-3">
+<select class="form-control">
+<option>Select Department</option>
+<option>General Physician</option>
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Orthopedic</option>
+</select>
+</div>
+
+</div>
+
+<button class="btn btn-success w-100">
+Book Appointment
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SERVICES -->
+
+<h2 class="text-center mt-5 mb-4">Hospital Services</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card feature-card shadow text-center p-4">
+<i class="bi bi-person-badge service-icon text-primary"></i>
+<h4>Doctors</h4>
+<a href="/doctors/" class="btn btn-outline-primary">View</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card feature-card shadow text-center p-4">
+<i class="bi bi-people service-icon text-success"></i>
+<h4>Patients</h4>
+<a href="/patients/" class="btn btn-outline-success">View</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card feature-card shadow text-center p-4">
+<i class="bi bi-person-plus service-icon text-warning"></i>
+<h4>Add Patient</h4>
+<a href="/add_patient/" class="btn btn-outline-warning">Add</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card feature-card shadow text-center p-4">
+<i class="bi bi-calendar-check service-icon text-danger"></i>
+<h4>Appointments</h4>
+<a href="/book_appointment/" class="btn btn-outline-danger">Book</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card feature-card shadow text-center p-4">
+<i class="bi bi-file-earmark-medical service-icon text-info"></i>
+<h4>Reports</h4>
+<a href="/upload_report/" class="btn btn-outline-info">Upload</a>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card feature-card shadow text-center p-4">
+<i class="bi bi-robot service-icon text-dark"></i>
+<h4>AI Chatbot</h4>
+<a href="/chatbot/" class="btn btn-outline-dark">Open</a>
+</div>
+</div>
+
+</div>
+
+
+<!-- APPOINTMENT SCHEDULE -->
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">📅 Appointment Schedule</h2>
+
+<div class="card shadow p-4">
+
+<table class="table table-hover">
+
+<thead class="table-success">
+
+<tr>
+<th>Doctor</th>
+<th>Patient</th>
+<th>Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in appointments %}
+
+<tr>
+<td>{{a.doctor}}</td>
+<td>{{a.patient.name}}</td>
+<td>{{a.date}}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="3" class="text-center">
+No Appointments Yet
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="container">
+
+<div class="stats">
+
+<div class="row">
+
+<div class="col-md-4 stat-box">
+<h2>120+</h2>
+<p>Doctors</p>
+</div>
+
+<div class="col-md-4 stat-box">
+<h2>1500+</h2>
+<p>Patients</p>
+</div>
+
+<div class="col-md-4 stat-box">
+<h2>300+</h2>
+<p>Appointments</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- DOCTORS -->
+
+<h2 class="text-center mt-5 mb-4">Top Doctors</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card doctor-card">
+
+<img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7" class="doctor-img">
+
+<div class="card-body text-center">
+
+<h5>Dr John Smith</h5>
+<p>Cardiologist</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card doctor-card">
+
+<img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2" class="doctor-img">
+
+<div class="card-body text-center">
+
+<h5>Dr Sarah Lee</h5>
+<p>Neurologist</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card doctor-card">
+
+<img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54" class="doctor-img">
+
+<div class="card-body text-center">
+
+<h5>Dr Michael Brown</h5>
+<p>Orthopedic</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div class="row mt-5">
+
+<div class="col-md-6">
+
+<h3>About Our Hospital</h3>
+
+<p>
+Our hospital management system helps manage doctors, patients,
+appointments, schedules and medical reports efficiently using modern technology.
+</p>
+
+</div>
+
+<div class="col-md-6 text-center">
+
+<i class="bi bi-hospital display-1 text-primary"></i>
+
+</div>
+
+</div>
+
+
+<!-- FLOATING CHATBOT -->
+
+<a href="/chatbot/" class="chatbot-float">
+🤖
+</a>
+
+
+{% endblock %}
